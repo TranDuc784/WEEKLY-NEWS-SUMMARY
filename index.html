@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bản Tin Tổng Hợp Tuần — Editorial WebApp (Blue & Green)</title>
+  <style>
+    :root {
+      --blue-950: #082f49; --blue-900: #0c4a6e; --blue-700: #0369a1; --blue-600: #0284c7;
+      --blue-100: #e0f2fe; --blue-50: #f0f9ff;
+      --green-800: #166534; --green-600: #15803d; --green-500: #16a34a;
+      --green-100: #dcfce7; --green-50: #f0fdf4;
+      --bg: #eef5f4; --surface: #ffffff; --ink: #0f172a; --muted: #475569; --line: #cfe0e5;
+      --radius-lg: 14px; --radius-md: 10px; --shadow: 0 6px 20px rgba(12, 74, 110, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.62; }
+    .top-header { position: sticky; top: 0; z-index: 40; background: linear-gradient(105deg, var(--blue-950) 0%, var(--blue-900) 58%, var(--green-800) 100%); color: #fff; border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .header-wrap { padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .brand h1 { margin: 0; font-size: 1.08rem; }
+    .brand small { color: var(--green-100); font-size: 0.78rem; }
+    .pillars { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pillar-btn { background: rgba(255,255,255,0.1); color: #f0f9ff; border: 1px solid rgba(255,255,255,0.22); padding: 6px 11px; border-radius: 999px; font-size: 0.81rem; font-weight: 600; cursor: pointer; }
+    .pillar-btn.active { background: var(--green-100); color: var(--green-800); border-color: var(--green-100); }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button { font: inherit; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 7px 11px; border-radius: var(--radius-md); font-size: 0.83rem; font-weight: 600; cursor: pointer; }
+    button.primary { background: linear-gradient(135deg, var(--blue-600), var(--green-600)); color: #fff; border: none; }
+    button.green-btn { background: var(--green-600); color: #fff; border-color: var(--green-600); }
+    .shell { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: calc(100vh - 60px); }
+    .sidebar { position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto; background: var(--surface); border-right: 1px solid var(--line); padding: 16px 14px; display: flex; flex-direction: column; gap: 16px; }
+    .side-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue-700); font-weight: 700; margin-bottom: 6px; }
+    .date-box, .auto-sync-box { background: var(--blue-50); border: 1px solid var(--blue-100); border-radius: var(--radius-md); padding: 10px 12px; display: grid; gap: 8px; font-size: 0.8rem; }
+    .side-menu { display: grid; gap: 4px; }
+    .menu-item { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; padding: 9px 11px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center; }
+    .menu-item.active { background: linear-gradient(90deg, var(--blue-100), var(--green-100)); font-weight: 700; }
+    .badge-num { background: #e2e8f0; padding: 1px 7px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .workspace { padding: 20px 24px 52px; display: grid; gap: 18px; align-content: start; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
+    .kpi { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--blue-600); border-radius: var(--radius-md); padding: 12px 14px; box-shadow: var(--shadow); }
+    .toolbar, .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 14px 16px; display: grid; gap: 12px; box-shadow: var(--shadow); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 16px; }
+    @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } .shell { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.76rem; }
+    .pill { background: var(--blue-50); color: var(--blue-900); border: 1px solid var(--blue-100); padding: 2px 9px; border-radius: 999px; font-weight: 600; }
+    .source-link { font-size: 0.82rem; color: var(--blue-700); text-decoration: none; font-weight: 600; word-break: break-all; }
+    .hidden { display: none; }
+    dialog { border: none; border-radius: 14px; padding: 0; max-width: 740px; width: 94vw; }
+    .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; background: var(--blue-50); }
+    .modal-body { padding: 18px; display: grid; gap: 10px; }
+    pre { background: var(--blue-950); color: var(--green-100); padding: 14px; border-radius: 10px; overflow: auto; max-height: 55vh; white-space: pre-wrap; }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-wrap">
+      <div class="brand">
+        <h1>Bản Tin Tổng Hợp Tuần</h1>
+        <small id="rangeBadge">Kỳ: 21/12/2026 – 27/12/2026 • Blue & Green Editorial</small>
+      </div>
+      <nav class="pillars" id="pillarNav">
+        <button class="pillar-btn active" data-pillar="ALL">Tất cả mảng</button>
+        <button class="pillar-btn" data-pillar="Chính trị">Chính trị</button>
+        <button class="pillar-btn" data-pillar="Xã hội">Xã hội</button>
+        <button class="pillar-btn" data-pillar="Đối ngoại">Đối ngoại</button>
+        <button class="pillar-btn" data-pillar="Quốc phòng">Quốc phòng</button>
+        <button class="pillar-btn" data-pillar="Hoạt động các nguyên thủ">Hoạt động các nguyên thủ</button>
+      </nav>
+      <div class="header-actions">
+        <button class="primary" onclick="openAddModal()">+ Thêm tin</button>
+        <button onclick="openExportModal()">Tổng hợp báo cáo (.md)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="date-box">
+        <div class="side-label" style="margin:0;">Thời gian tổng hợp (Admin chọn)</div>
+        <label>Từ ngày <input type="date" id="dateFrom" value="2026-12-21" /></label>
+        <label>Đến ngày <input type="date" id="dateTo" value="2026-12-27" /></label>
+      </div>
+      <div class="auto-sync-box">
+        <strong style="color:var(--blue-900);">Cập nhật tự động hằng ngày</strong>
+        <div id="lastSyncText" style="color:var(--muted);">Nguồn dữ liệu: ./data/news.json</div>
+        <button class="green-btn" onclick="hydrateFromRepoJson(true)">↻ Đồng bộ từ repo</button>
+      </div>
+      <div>
+        <div class="side-label">Hạng mục tổng hợp</div>
+        <nav class="side-menu" id="menuNav">
+          <button class="menu-item active" data-menu="ALL"><span>Tất cả</span><span class="badge-num" id="cnt-ALL">0</span></button>
+          <button class="menu-item" data-menu="Thế giới"><span>Thế giới</span><span class="badge-num" id="cnt-Thế giới">0</span></button>
+          <button class="menu-item" data-menu="Khu vực"><span>Khu vực</span><span class="badge-num" id="cnt-Khu vực">0</span></button>
+          <button class="menu-item" data-menu="Trong nước"><span>Trong nước</span><span class="badge-num" id="cnt-Trong nước">0</span></button>
+          <button class="menu-item" data-menu="Lực lượng vũ trang"><span>Lực lượng vũ trang</span><span class="badge-num" id="cnt-Lực lượng vũ trang">0</span></button>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section class="kpi-grid" id="kpiStrip"></section>
+      <div class="toolbar">
+        <input id="searchInput" placeholder="Tìm theo tiêu đề, nguyên thủ, đơn vị, nguồn..." />
+        <span id="filterSummary" style="font-size:0.84rem;color:var(--muted);"></span>
+      </div>
+      <div id="contentArea" style="display:grid;gap:20px;"></div>
+    </main>
+  </div>
+
+  <dialog id="addModal">
+    <div class="modal-head"><strong>Thêm bản tin mới</strong><button onclick="addModal.close()">✕</button></div>
+    <form class="modal-body" onsubmit="saveNews(event)">
+      <input name="title" required placeholder="Tiêu đề bản tin" />
+      <select name="category">
+        <option value="Thế giới">Thế giới</option>
+        <option value="Khu vực">Khu vực</option>
+        <option value="Trong nước">Trong nước</option>
+        <option value="Lực lượng vũ trang">Lực lượng vũ trang</option>
+      </select>
+      <select name="pillar">
+        <option value="Chính trị">Chính trị</option>
+        <option value="Xã hội">Xã hội</option>
+        <option value="Đối ngoại">Đối ngoại</option>
+        <option value="Quốc phòng">Quốc phòng</option>
+        <option value="Hoạt động các nguyên thủ">Hoạt động các nguyên thủ</option>
+      </select>
+      <input name="date" type="date" value="2026-12-27" required />
+      <input name="sourceName" value="Báo Nhân Dân" required />
+      <input name="sourceUrl" type="url" value="https://nhandan.vn/" />
+      <textarea name="lead" rows="2" required placeholder="Đoạn 1: Sự kiện cốt lõi..."></textarea>
+      <textarea name="context" rows="3" required placeholder="Đoạn 2: Bối cảnh & tác động..."></textarea>
+      <button class="primary" type="submit">Lưu bản tin</button>
+    </form>
+  </dialog>
+
+  <dialog id="exportModal">
+    <div class="modal-head"><strong>Báo cáo Markdown</strong><button onclick="exportModal.close()">✕</button></div>
+    <div class="modal-body">
+      <pre id="markdownOutput"></pre>
+      <button class="primary" onclick="downloadMarkdown()">Tải file .md</button>
+    </div>
+  </dialog>
+
+  <script>
+    const KEY_NEWS = "bg_ed_news_v2";
+    const SEED_NEWS = [
+      { id: 1, category: "Thế giới", pillar: "Đối ngoại", date: "2026-12-27", sourceName: "Báo Thế giới & Việt Nam", sourceUrl: "https://baoquocte.vn/", selected: true, title: "Căng thẳng Trung Đông leo thang, chi phí vận tải dầu biển tiếp tục ở mức cao", lead: "Ngày 27/12/2026, bất ổn tại Trung Đông tiếp tục gây sức ép lên thị trường năng lượng và an ninh hàng hải.", context: "Các doanh nghiệp nhập khẩu năng lượng rà soát dự trữ chiến lược và tuyến cung ứng bước sang năm 2027." },
+      { id: 2, category: "Khu vực", pillar: "Hoạt động các nguyên thủ", date: "2026-12-27", sourceName: "Báo Nhân Dân", sourceUrl: "https://nhandan.vn/", selected: true, title: "Thủ tướng Lê Minh Hưng dự Hội nghị cấp cao Hợp tác Mekong - Lan Thương lần thứ 5", lead: "Ngày 26–27/12/2026, đoàn công tác Việt Nam tham dự hội nghị tại Quế Lâm, Trung Quốc.", context: "Trọng tâm thảo luận hướng tới kết nối hạ tầng, thương mại biên giới và quản trị nguồn nước bền vững." },
+      { id: 3, category: "Trong nước", pillar: "Hoạt động các nguyên thủ", date: "2026-12-27", sourceName: "Báo Nhân Dân", sourceUrl: "https://nhandan.vn/", selected: true, title: "Tổng Bí thư, Chủ tịch nước Tô Lâm dự lễ kỷ niệm 75 năm lực lượng An ninh điều tra", lead: "Sáng 27/12/2026, tại Hà Nội, Cục An ninh điều tra đón nhận Danh hiệu Anh hùng Lực lượng vũ trang nhân dân lần thứ 2.", context: "Lãnh đạo Đảng, Nhà nước nhấn mạnh yêu cầu công tác an ninh điều tra góp phần kiến tạo phát triển." },
+      { id: 4, category: "Lực lượng vũ trang", pillar: "Quốc phòng", date: "2026-12-27", sourceName: "Báo QĐND", sourceUrl: "https://www.qdnd.vn/", selected: true, title: "Mang hàng trăm tấn hàng, quà Tết đến với quân và dân đặc khu Trường Sa", lead: "Ngày 27/12/2026, các đoàn công tác và tàu vận tải hải quân khẩn trương chuyển hàng Tết ra Trường Sa.", context: "Hoạt động chăm lo Tết sớm nâng cao đời sống cán bộ, chiến sĩ và củng cố thế trận quốc phòng biển đảo." }
+    ];
+    const state = { menuCat: "ALL", pillar: "ALL", dateFrom: "2026-12-21", dateTo: "2026-12-27", q: "", news: loadNews() };
+    function loadNews() { try { const r = localStorage.getItem(KEY_NEWS); return r ? JSON.parse(r) : structuredClone(SEED_NEWS); } catch { return structuredClone(SEED_NEWS); } }
+    function saveNewsStorage() { localStorage.setItem(KEY_NEWS, JSON.stringify(state.news)); }
+    function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+    function fmtDate(d) { if (!d) return ""; const [y,m,day] = d.split("-"); return `${day}/${m}/${y}`; }
+
+    pillarNav.addEventListener("click", e => { const b = e.target.closest("button[data-pillar]"); if (!b) return; state.pillar = b.dataset.pillar; pillarNav.querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b)); renderAll(); });
+    menuNav.addEventListener("click", e => { const b = e.target.closest("button[data-menu]"); if (!b) return; state.menuCat = b.dataset.menu; menuNav.querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b)); renderAll(); });
+    dateFrom.addEventListener("change", () => { state.dateFrom = dateFrom.value; renderAll(); });
+    dateTo.addEventListener("change", () => { state.dateTo = dateTo.value; renderAll(); });
+    searchInput.addEventListener("input", () => { state.q = searchInput.value; renderAll(); });
+
+    function getFiltered() {
+      const q = state.q.trim().toLowerCase();
+      return state.news.filter(it =>
+        (state.pillar === "ALL" || it.pillar === state.pillar) &&
+        (!state.dateFrom || it.date >= state.dateFrom) &&
+        (!state.dateTo || it.date <= state.dateTo) &&
+        (!q || [it.title, it.lead, it.context, it.sourceName, it.pillar].some(t => (t || "").toLowerCase().includes(q)))
+      );
+    }
+
+    function renderAll() {
+      rangeBadge.textContent = `Kỳ: ${fmtDate(state.dateFrom)} – ${fmtDate(state.dateTo)} • Mảng: ${state.pillar === "ALL" ? "Tất cả" : state.pillar}`;
+      const catsAll = ["Thế giới", "Khu vực", "Trong nước", "Lực lượng vũ trang"];
+      const filtered = getFiltered();
+      document.getElementById("cnt-ALL").textContent = filtered.length;
+      catsAll.forEach(c => { document.getElementById("cnt-" + c).textContent = filtered.filter(x => x.category === c).length; });
+      kpiStrip.innerHTML = catsAll.map(c => `<div class="kpi"><small>${c}</small><strong>${filtered.filter(x => x.category === c).length} tin</strong></div>`).join("");
+      filterSummary.textContent = `Hiển thị ${filtered.length}/${state.news.length} tin`;
+      const cats = state.menuCat === "ALL" ? catsAll : [state.menuCat];
+      contentArea.innerHTML = cats.map(cat => {
+        const list = filtered.filter(x => x.category === cat);
+        return `<section><h2 style="margin:0 0 10px;">${cat} (${list.length} tin)</h2><div class="cards">${list.map(it => `
+          <article class="card">
+            <div class="meta"><span class="pill">${esc(it.pillar)}</span><span class="pill">${fmtDate(it.date)}</span><span class="pill">${esc(it.sourceName)}</span></div>
+            <h3 style="margin:0;">${esc(it.title)}</h3>
+            <p style="margin:0;">${esc(it.lead)}</p>
+            <p style="margin:0;">${esc(it.context)}</p>
+            ${it.sourceUrl ? `<a class="source-link" href="${esc(it.sourceUrl)}" target="_blank" rel="noopener">Nguồn gốc: ${esc(it.sourceUrl)} ↗</a>` : ""}
+          </article>
+        `).join("") || `<div class="card">Chưa có tin phù hợp bộ lọc.</div>`}</div></section>`;
+      }).join("");
+    }
+
+    function openAddModal() { addModal.showModal(); }
+    function saveNews(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.news.unshift({ id: Date.now(), title: fd.get("title"), category: fd.get("category"), pillar: fd.get("pillar"), date: fd.get("date"), sourceName: fd.get("sourceName"), sourceUrl: fd.get("sourceUrl"), lead: fd.get("lead"), context: fd.get("context"), selected: true });
+      saveNewsStorage(); e.target.reset(); addModal.close(); renderAll();
+    }
+    function buildMarkdown() {
+      const filtered = getFiltered();
+      return filtered.map(it => `### ${it.title}\n*${it.category} | ${it.pillar} | ${fmtDate(it.date)} | ${it.sourceName}*\n\n${it.lead}\n\n${it.context}\n`).join("\n---\n\n");
+    }
+    function openExportModal() { markdownOutput.textContent = buildMarkdown(); exportModal.showModal(); }
+    function downloadMarkdown() {
+      const blob = new Blob([buildMarkdown()], { type: "text/markdown;charset=utf-8" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `bao-cao-${state.dateFrom}-den-${state.dateTo}.md`; a.click();
+    }
+    async function hydrateFromRepoJson(notify = false) {
+      try {
+        const res = await fetch("./data/news.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const remoteNews = await res.json();
+        if (Array.isArray(remoteNews) && remoteNews.length > 0) {
+          state.news = remoteNews;
+          saveNewsStorage();
+          renderAll();
+          if (notify) lastSyncText.textContent = "Đã đồng bộ: " + new Date().toLocaleString("vi-VN");
+        }
+      } catch (_) {}
+    }
+    renderAll();
+    hydrateFromRepoJson();
+  </script>
+</body>
+</html>
