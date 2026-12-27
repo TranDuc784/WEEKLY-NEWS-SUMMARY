@@ -1,1 +1,50 @@
-
+[
+  {
+    "id": 1,
+    "category": "Thế giới",
+    "pillar": "Đối ngoại",
+    "date": "2026-12-27",
+    "sourceName": "Báo Thế giới & Việt Nam",
+    "sourceUrl": "https://baoquocte.vn/",
+    "selected": true,
+    "title": "Căng thẳng Trung Đông leo thang, chi phí vận tải dầu biển tiếp tục ở mức cao",
+    "lead": "Ngày 27/12/2026, bất ổn tại Trung Đông tiếp tục gây sức ép lên thị trường năng lượng và an ninh hàng hải.",
+    "context": "Các doanh nghiệp nhập khẩu năng lượng rà soát dự trữ chiến lược và tuyến cung ứng bước sang năm 2027."
+  },
+  {
+    "id": 2,
+    "category": "Khu vực",
+    "pillar": "Hoạt động các nguyên thủ",
+    "date": "2026-12-27",
+    "sourceName": "Báo Nhân Dân",
+    "sourceUrl": "https://nhandan.vn/",
+    "selected": true,
+    "title": "Thủ tướng Lê Minh Hưng dự Hội nghị cấp cao Hợp tác Mekong - Lan Thương lần thứ 5",
+    "lead": "Ngày 26–27/12/2026, đoàn công tác Việt Nam tham dự hội nghị tại Quế Lâm, Trung Quốc.",
+    "context": "Trọng tâm thảo luận hướng tới kết nối hạ tầng, thương mại biên giới và quản trị nguồn nước bền vững."
+  },
+  {
+    "id": 3,
+    "category": "Trong nước",
+    "pillar": "Hoạt động các nguyên thủ",
+    "date": "2026-12-27",
+    "sourceName": "Báo Nhân Dân",
+    "sourceUrl": "https://nhandan.vn/",
+    "selected": true,
+    "title": "Tổng Bí thư, Chủ tịch nước Tô Lâm dự lễ kỷ niệm 75 năm lực lượng An ninh điều tra",
+    "lead": "Sáng 27/12/2026, tại Hà Nội, Cục An ninh điều tra đón nhận Danh hiệu Anh hùng Lực lượng vũ trang nhân dân lần thứ 2.",
+    "context": "Lãnh đạo Đảng, Nhà nước nhấn mạnh yêu cầu công tác an ninh điều tra góp phần kiến tạo phát triển."
+  },
+  {
+    "id": 4,
+    "category": "Lực lượng vũ trang",
+    "pillar": "Quốc phòng",
+    "date": "2026-12-27",
+    "sourceName": "Báo QĐND",
+    "sourceUrl": "https://www.qdnd.vn/",
+    "selected": true,
+    "title": "Mang hàng trăm tấn hàng, quà Tết đến với quân và dân đặc khu Trường Sa",
+    "lead": "Ngày 27/12/2026, các đoàn công tác và tàu vận tải hải quân khẩn trương chuyển hàng Tết ra Trường Sa.",
+    "context": "Hoạt động chăm lo Tết sớm nâng cao đời sống cán bộ, chiến sĩ và củng cố thế trận quốc phòng biển đảo."
+  }
+]
