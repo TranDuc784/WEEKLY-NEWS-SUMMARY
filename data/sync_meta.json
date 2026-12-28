@@ -1,5 +1,42 @@
 {
-  "updatedAtUtc": "2026-12-27T14:00:00Z",
-  "totalItems": 4,
-  "fetchedThisRun": 0
+  "updatedAtUtc": "2026-12-28T03:05:58.612940+00:00",
+  "totalItems": 16,
+  "fetchedThisRun": 12,
+  "sources": [
+    {
+      "source": "baoquocte",
+      "status": "FALLBACK",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "source": "vietnamplus",
+      "status": "FALLBACK",
+      "error": "not well-formed (invalid token): line 1, column 0"
+    },
+    {
+      "source": "nhandan",
+      "status": "FALLBACK",
+      "error": "not well-formed (invalid token): line 1, column 0"
+    },
+    {
+      "source": "asianews",
+      "status": "FALLBACK",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "vnexpress",
+      "status": "OK",
+      "count": 6
+    },
+    {
+      "source": "qdnd",
+      "status": "FALLBACK",
+      "error": "<urlopen error [Errno 104] Connection reset by peer>"
+    },
+    {
+      "source": "vtv",
+      "status": "OK",
+      "count": 6
+    }
+  ]
 }
