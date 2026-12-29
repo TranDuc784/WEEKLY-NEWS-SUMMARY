@@ -1,6 +1,6 @@
 {
-  "updatedAtUtc": "2026-12-28T03:05:58.612940+00:00",
-  "totalItems": 16,
+  "updatedAtUtc": "2026-12-29T04:48:33.281223+00:00",
+  "totalItems": 28,
   "fetchedThisRun": 12,
   "sources": [
     {
@@ -31,7 +31,7 @@
     {
       "source": "qdnd",
       "status": "FALLBACK",
-      "error": "<urlopen error [Errno 104] Connection reset by peer>"
+      "error": "not well-formed (invalid token): line 10, column 15"
     },
     {
       "source": "vtv",
