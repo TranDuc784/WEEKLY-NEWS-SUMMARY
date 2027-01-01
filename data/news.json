@@ -1,5 +1,77 @@
 [
   {
+    "id": "vtv-1-2027-01-01",
+    "category": "Trong nước",
+    "pillar": "Xã hội",
+    "date": "2027-01-01",
+    "sourceName": "VTV",
+    "sourceUrl": "https://vtv.vn/festival-hoa-da-lat-ket-noi-ban-sac-mo-rong-khong-gian-phat-trien-100270101073944511.htm",
+    "selected": true,
+    "title": "Festival Hoa Đà Lạt – Kết nối bản sắc, mở rộng không gian phát triển",
+    "lead": "VTV.vn - Festival Hoa Đà Lạt lần thứ XI khép lại, mở ra không gian kết nối văn hóa, thiên nhiên và con người ba vùng sinh thái, tạo động lực phát triển du lịch Lâm Đồng.",
+    "context": "Cập nhật từ VTV."
+  },
+  {
+    "id": "vtv-2-2027-01-01",
+    "category": "Trong nước",
+    "pillar": "Xã hội",
+    "date": "2027-01-01",
+    "sourceName": "VTV",
+    "sourceUrl": "https://vtv.vn/tong-thong-donald-trump-ky-ban-hanh-luat-cam-ban-o-to-trung-quoc-tai-my-trong-15-nam-100270101073610099.htm",
+    "selected": true,
+    "title": "Tổng thống Donald Trump ký ban hành luật cấm bán ô tô Trung Quốc tại Mỹ trong 15 năm",
+    "lead": "VTV.vn - Tổng thống Donald Trump ký ban hành đạo luật cấm nhập khẩu, sản xuất và kinh doanh ô tô cùng công nghệ ô tô liên quan đến Trung Quốc tại Mỹ trong ít nhất 15 năm.",
+    "context": "Cập nhật từ VTV."
+  },
+  {
+    "id": "vtv-3-2027-01-01",
+    "category": "Trong nước",
+    "pillar": "Xã hội",
+    "date": "2027-01-01",
+    "sourceName": "VTV",
+    "sourceUrl": "https://vtv.vn/huong-dan-khau-tru-thue-khi-tra-luong-cho-lao-dong-da-nghi-viec-100270101072649146.htm",
+    "selected": true,
+    "title": "Hướng dẫn khấu trừ thuế khi trả lương cho lao động đã nghỉ việc",
+    "lead": "VTV.vn - Người lao động đã nghỉ việc được khấu trừ thuế thu nhập cá nhân như thế nào khi nhận khoản tiền lương còn lại từ doanh nghiệp?",
+    "context": "Cập nhật từ VTV."
+  },
+  {
+    "id": "vtv-4-2027-01-01",
+    "category": "Trong nước",
+    "pillar": "Xã hội",
+    "date": "2027-01-01",
+    "sourceName": "VTV",
+    "sourceUrl": "https://vtv.vn/siet-dieu-kien-nhap-khau-o-to-theo-dien-qua-bieu-qua-tang-100270101072248676.htm",
+    "selected": true,
+    "title": "Siết điều kiện nhập khẩu ô tô theo diện quà biếu, quà tặng",
+    "lead": "VTV.vn - Quy định mới yêu cầu xe nhập khẩu, tạm nhập khẩu theo diện quà biếu, quà tặng, tài sản di chuyển phải đáp ứng điều kiện về chủng loại, nhãn hiệu và bảo dưỡng.",
+    "context": "Cập nhật từ VTV."
+  },
+  {
+    "id": "vtv-5-2027-01-01",
+    "category": "Trong nước",
+    "pillar": "Xã hội",
+    "date": "2027-01-01",
+    "sourceName": "VTV",
+    "sourceUrl": "https://vtv.vn/mat-giay-to-mua-ban-dat-viet-tay-can-cu-vao-dau-de-xin-cap-so-do-100270101072937946.htm",
+    "selected": true,
+    "title": "Mất giấy tờ mua bán đất viết tay, căn cứ vào đâu để xin cấp sổ đỏ?",
+    "lead": "VTV.vn - Mất giấy mua bán đất viết tay, gia đình vẫn có thể được xem xét cấp sổ đỏ nếu đáp ứng điều kiện theo Luật Đất đai 2024.",
+    "context": "Cập nhật từ VTV."
+  },
+  {
+    "id": "vtv-6-2027-01-01",
+    "category": "Trong nước",
+    "pillar": "Xã hội",
+    "date": "2027-01-01",
+    "sourceName": "VTV",
+    "sourceUrl": "https://vtv.vn/tu-hom-nay-siet-chat-kinh-doanh-va-su-dung-khi-cuoi-n2o-10027010107481802.htm",
+    "selected": true,
+    "title": "Từ hôm nay, siết chặt kinh doanh và sử dụng khí cười N2O",
+    "lead": "VTV.vn - Từ ngày 1/1/2027, khí N2O chỉ được kinh doanh, sử dụng trong 6 lĩnh vực được pháp luật cho phép.",
+    "context": "Cập nhật từ VTV."
+  },
+  {
     "id": "vnexpress-1-2026-12-31",
     "category": "Trong nước",
     "pillar": "Xã hội",
