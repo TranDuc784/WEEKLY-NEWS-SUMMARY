@@ -1,7 +1,7 @@
 {
-  "updatedAtUtc": "2027-01-01T03:55:27.093414+00:00",
-  "totalItems": 58,
-  "fetchedThisRun": 6,
+  "updatedAtUtc": "2027-01-02T03:37:14.922499+00:00",
+  "totalItems": 70,
+  "fetchedThisRun": 12,
   "sources": [
     {
       "source": "baoquocte",
@@ -25,8 +25,8 @@
     },
     {
       "source": "vnexpress",
-      "status": "FALLBACK",
-      "error": "HTTP Error 503: Service Unavailable"
+      "status": "OK",
+      "count": 6
     },
     {
       "source": "qdnd",
